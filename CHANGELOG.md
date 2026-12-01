@@ -39,7 +39,7 @@ Evidence: `Done (5.563s)`, `Done (5.725s)` and `Done (5.321s)` on boots that
 previously stalled indefinitely, with the guard logging the observed counter
 each time.
 
-### Fixed — buff scheduling data structures were not thread-safe
+### Diagnosed, not yet shipped — buff scheduling data structures are not thread-safe
 
 Goety Delight 1.5.0fix4 keeps buff scheduling in two static structures:
 
@@ -62,7 +62,8 @@ Observed failure: a null element surfaced at the root of the heap, so
 `crash-2026-12-01_03.18.05-server.txt` and `crash-2026-11-26_01.06.10-server.txt`,
 both at `BuffSystem.java:141`.
 
-`BuffSystemQueueReplacementMixin` redirects every `GETSTATIC` of both fields to
+`BuffSystemQueueReplacementMixin` (written, removed from this build because it
+has not completed a boot gate) redirects every `GETSTATIC` of both fields to
 concurrency-safe replacements:
 
 * `SafeStructures.SafeBuffQueue` — a `PriorityQueue` subclass with every

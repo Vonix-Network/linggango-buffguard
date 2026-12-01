@@ -31,7 +31,7 @@ public final class LinggangoBuffGuard {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        LOGGER.info("[LinggangoBuffGuard] Goety Delight buff scheduling serialisation active");
+        LOGGER.info("[LinggangoBuffGuard] spawn-region loop guard active");
     }
 
     @Mod.EventBusSubscriber(modid = LinggangoBuffGuard.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
