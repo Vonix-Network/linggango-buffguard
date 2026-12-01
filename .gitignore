@@ -4,3 +4,5 @@ libs/
 run/
 run-data/
 *.log
+artifacts/*.jar
+artifacts/*.orig
