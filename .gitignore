@@ -7,3 +7,5 @@ run-data/
 artifacts/*.jar
 artifacts/*.orig
 dist/*.jar
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
