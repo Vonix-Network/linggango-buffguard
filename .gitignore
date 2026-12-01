@@ -6,3 +6,4 @@ run-data/
 *.log
 artifacts/*.jar
 artifacts/*.orig
+dist/*.jar
