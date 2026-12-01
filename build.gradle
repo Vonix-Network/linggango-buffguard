@@ -44,9 +44,9 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-    // Compile-only view of the target mod. Never bundled; the mod jar is provided
-    // by the pack at runtime and resolved through the transforming class loader.
-    compileOnly files('libs/goetydelight-1.5.0fix4.jar')
+    // No compile-time dependency on Goety Delight. The 1.0.0 mixin targets
+    // MinecraftServer only; the buff-scheduling fix is not part of this release
+    // and its mixin is not registered in mixins.linggangobuffguard.json.
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
