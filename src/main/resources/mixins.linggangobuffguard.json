@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "net.vonix.linggangobuffguard.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "mixins.linggangobuffguard.refmap.json",
+  "mixins": [
+    "SpawnRegionLoopFixMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
