@@ -8,6 +8,14 @@ All notable changes to this mod are recorded here. This project follows the
 First release. Fixes the two independent defects that kept Linggango from
 finishing startup after the 2026-12-01 03:18 crash.
 
+**Release asset correction (2026-12-01):** the v1.0.0 release asset was
+re-uploaded with the jar actually running on Linggango (SHA-256
+`72e70d517f61855af842faca494195d250352662207fe5db55f631fdbc7dbaed`). The
+first uploaded jar's mod description wrongly implied the buff-scheduling fix
+below had shipped; the code is identical — only the description and one log
+line were corrected. The buff-scheduling defect remains diagnosed, not
+shipped.
+
 ### Fixed — startup never completed (`prepareLevels` spin)
 
 Minecraft 1.20.1 waits for the spawn region with an equality test:
