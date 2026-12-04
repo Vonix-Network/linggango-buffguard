@@ -9,7 +9,7 @@ modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "${mod_authors}"
-description = '''Server-side startup fix for Linggango.
+description = '''Server-side fix for the vanilla spawn-region startup hang (Forge 1.20.1).
 
 Vanilla MinecraftServer.prepareLevels waits for the spawn region with an
 equality test: while (getTickingGenerated() != 441). 441 is exactly the number
@@ -19,10 +19,6 @@ past 441, and the equality can never hold again. The loop then sleeps ten
 milliseconds at a time forever: no exception, no log line, no "Done", CPU near
 zero, and the server thread parked in Unsafe.park.
 
-On this pack the counter has been observed reaching 480, 506 and 522 during
-startup, which is why every boot since 2026-12-01 03:18 stalled after
-"Preparing spawn area: 100%".
-
 This mod redirects the counter sample inside prepareLevels and clamps it at 441,
 so the loop terminates as soon as at least 441 chunks are ticking. Nothing exits
 earlier than vanilla would, so the spawn region is still fully prepared.
@@ -30,6 +26,9 @@ earlier than vanilla would, so the spawn region is still fully prepared.
 It also arms a startup watchdog that writes a full thread dump to logs/ if the
 server has not started within 240 seconds, because a stall like this otherwise
 leaves no evidence beyond a frozen log.
+
+Proven in production on the Linggango server (Vonix Network), where every boot
+on 2026-12-01 stalled after "Preparing spawn area: 100%" until this fix shipped.
 
 Server-side only: no client mod is required and vanilla clients can still join.'''
 

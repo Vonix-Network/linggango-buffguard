@@ -1,7 +1,17 @@
-# Changelog — Linggango Buff Guard
+# Changelog — Spawn Prep Hang Fix
 
 All notable changes to this mod are recorded here. This project follows the
 `x.y.z` scheme used by the other Vonix Linggango patches.
+
+## Rename — 2026-12-04
+
+Renamed from **Linggango Buff Guard** to **Spawn Prep Hang Fix** for the
+CurseForge release. The old name described the server the mod was built for,
+not the fix: this release has never shipped a buff-related change (the Goety
+Delight buff-scheduling defect below remains diagnosed, not shipped). The mod
+id (`linggangobuffguard`) is unchanged, existing installs update in place, and
+the code is identical to the 1.0.0 release below — this entry accompanies a
+fresh CI rebuild under the new name.
 
 ## 1.0.0 — 2026-12-01
 
